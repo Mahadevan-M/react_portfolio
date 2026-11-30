@@ -1,15 +1,115 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+
+/* Light theme */
+
+:root {
+    color-scheme: light;
+
+    --background: #e9ecef;
+    --card: rgba(255, 255, 255, 0.55);
+    --text: #202226;
+    --muted: #656970;
+    --accent: #42634b;
+
+    --border: rgba(255, 255, 255, 0.9);
+    --glass-highlight: rgba(255, 255, 255, 0.8);
+    --glass-shadow: rgba(31, 38, 45, 0.07);
+
+    --surface: rgba(255, 255, 255, 0.45);
+
+    --button-bg: #22252a;
+    --button-text: #ffffff;
+
+    --ambient-one: rgba(151, 190, 167, 0.25);
+    --ambient-two: rgba(156, 172, 211, 0.22);
+}
+
+
+/* Dark theme */
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --background: #101114;
+    --card: rgba(255, 255, 255, 0.055);
+    --text: #f5f5f7;
+    --muted: #a1a1aa;
+    --accent: #b9cbbf;
+
+    --border: rgba(255, 255, 255, 0.12);
+    --glass-highlight: rgba(255, 255, 255, 0.1);
+    --glass-shadow: rgba(0, 0, 0, 0.2);
+
+    --surface: rgba(255, 255, 255, 0.045);
+
+    --button-bg: #f1f1f3;
+    --button-text: #171719;
+
+    --ambient-one: rgba(73, 110, 87, 0.18);
+    --ambient-two: rgba(69, 85, 130, 0.15);
+}
+
+
+/* Global styles */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
-body {
-    font-family: Arial, sans-serif;
-    background-color: #0f172a;
-    color: white;
-}
-
 html {
     scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+
+    background-image:
+        radial-gradient(
+            ellipse at 90% 5%,
+            var(--ambient-one),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 5% 70%,
+            var(--ambient-two),
+            transparent 45%
+        );
+
+    background-attachment: fixed;
+
+    transition:
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--background);
 }
